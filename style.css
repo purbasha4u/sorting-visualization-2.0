@@ -1,0 +1,265 @@
+/* --- Base Styles --- */
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --accent: #3b82f6;
+    --success: #10b981; /* base success color */
+    --danger: #ef4444;
+    --warn: #f59e0b;
+    --text-light: #e2e8f0;
+    --text-muted: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg-dark);
+    font-family: "Poppins", "Segoe UI", sans-serif;
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* --- Header --- */
+header h1 {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 1rem;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+/* --- Controls Section --- */
+.controls {
+    background: var(--bg-card);
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+    width: 90%;
+    max-width: 900px;
+}
+
+.controls .row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.controls label {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.controls input[type="range"] {
+    cursor: pointer;
+}
+
+.controls select,
+.controls button {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.controls select:focus,
+.controls button:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+.controls .buttons {
+    display: flex;
+    gap: 8px;
+}
+
+/* Button with icon */
+.btn-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-with-icon .icon {
+    display: inline-flex;
+    width: 16px;
+    height: 16px;
+    color: var(--text-light);
+}
+
+.btn-with-icon .icon svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Spinner state */
+.icon.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.controls button:disabled,
+.controls button[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+    filter: grayscale(0.05);
+}
+
+/* --- Sorting Board --- */
+#boardContainer {
+    background: var(--bg-card);
+    border-radius: 12px;
+    width: 90%;
+    max-width: 900px;
+    height: 60vh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 15px;
+    box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.05);
+}
+
+.board {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    gap: 2px;
+}
+
+.bar {
+    background: linear-gradient(180deg, #60a5fa, #3b82f6);
+    border-radius: 4px;
+    flex: 1 1 auto;
+    transition: height 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* numeric label shown at top of each bar */
+.bar {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.bar .value-label {
+    position: absolute;
+    top: -20px;
+    font-size: 0.7rem;
+    color: var(--text-light);
+    background: transparent;
+    padding: 0 2px;
+    pointer-events: none;
+}
+
+/* --- Bar State Colors --- */
+.bar.current {
+    background: var(--accent);
+    transform: scale(1.05);
+}
+
+.bar.comparing {
+    background: var(--danger);
+}
+
+.bar.swapping {
+    background: var(--warn);
+}
+
+.bar.sorted {
+    /* dark-to-light green gradient for sorted state */
+    background: linear-gradient(180deg, #065f46 0%, #10b981 60%, #7ee3b8 100%);
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+}
+
+/* Pivot color (pink / pint) */
+.bar.pivot {
+    background: linear-gradient(180deg, #7b1fa2 0%, #ff6fb1 60%);
+    box-shadow: 0 2px 8px rgba(255, 111, 177, 0.12);
+}
+
+/* --- Footer Legend --- */
+footer.legend {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.legend .box {
+    width: 18px;
+    height: 12px;
+    border-radius: 3px;
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: middle;
+}
+
+.box.current {
+    background: var(--accent);
+}
+
+.box.comparing {
+    background: var(--danger);
+}
+
+.box.swapping {
+    background: var(--warn);
+}
+
+.box.sorted {
+    background: linear-gradient(180deg, #065f46 0%, #10b981 100%);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 700px) {
+    .controls {
+        flex-direction: column;
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    #boardContainer {
+        height: 55vh;
+    }
+}
+
+/* Small site footer */
+.site-footer {
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    text-align: center;
+    width: 100%;
+}
